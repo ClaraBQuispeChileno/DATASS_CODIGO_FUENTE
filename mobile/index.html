@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#007d8a">
+    <title>SGMCR Móvil</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <header class="app-header">
+        <div>
+            <span class="eyebrow">SGMCR Campo</span>
+            <h1>Monitoreo de cloro</h1>
+        </div>
+        <div class="connection-pill" id="connectionState">Sin conexión</div>
+    </header>
+
+    <main>
+        <section class="panel login-panel" id="loginView">
+            <h2>Acceso móvil</h2>
+            <form id="loginForm" class="form-stack">
+                <label>Correo
+                    <input type="email" id="loginEmail" autocomplete="username" required>
+                </label>
+                <label>Contraseña
+                    <input type="password" id="loginPassword" autocomplete="current-password" required>
+                </label>
+                <button type="submit" class="primary-btn">Ingresar</button>
+            </form>
+        </section>
+
+        <section class="app-shell hidden" id="appView">
+            <nav class="top-actions">
+                <button type="button" class="ghost-btn" id="refreshCatalogsBtn">Actualizar catálogos</button>
+                <button type="button" class="ghost-btn" id="syncBtn">Sincronizar</button>
+                <button type="button" class="text-btn" id="logoutBtn">Salir</button>
+            </nav>
+
+            <section class="status-grid">
+                <article>
+                    <strong id="pendingCount">0</strong>
+                    <span>Pendientes</span>
+                </article>
+                <article>
+                    <strong id="syncedCount">0</strong>
+                    <span>Sincronizadas</span>
+                </article>
+                <article>
+                    <strong id="catalogState">No cargado</strong>
+                    <span>Catálogos</span>
+                </article>
+            </section>
+
+            <section class="panel">
+                <div class="section-title">
+                    <h2>Nueva ficha</h2>
+                    <button type="button" class="text-btn" id="clearFormBtn">Limpiar</button>
+                </div>
+
+                <form id="fichaForm" class="form-stack">
+                    <label>Centro poblado
+                        <select id="centroSelect" required>
+                            <option value="">Seleccionar</option>
+                        </select>
+                    </label>
+                    <div class="two-col">
+                        <label>Sistema de agua
+                            <select id="sistemaSelect" required>
+                                <option value="">Seleccionar</option>
+                            </select>
+                        </label>
+                        <label>JASS
+                            <select id="jassSelect">
+                                <option value="">Seleccionar</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="two-col">
+                        <label>Fecha
+                            <input type="date" id="fechaRegistro" required>
+                        </label>
+                        <label>Establecimiento de salud
+                            <input type="text" id="establecimientoSalud">
+                        </label>
+                    </div>
+                    <label>Observación
+                        <textarea id="observacion" rows="3"></textarea>
+                    </label>
+
+                    <div class="points-list" id="pointsList"></div>
+
+                    <label>Evidencias
+                        <input type="file" id="evidenciasInput" accept="image/png,image/jpeg,application/pdf" multiple>
+                    </label>
+
+                    <div class="form-actions">
+                        <button type="submit" class="primary-btn">Guardar offline</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel">
+                <div class="section-title">
+                    <h2>Cola offline</h2>
+                    <span id="queueHint">Sin registros pendientes</span>
+                </div>
+                <div class="queue-list" id="queueList"></div>
+            </section>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

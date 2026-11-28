@@ -1,0 +1,14 @@
+on_http_request:
+  - expressions:
+      - "req.url.path != '/api/index.php' || req.url.raw_path != '/api/index.php'"
+    actions:
+      - type: oauth
+        config:
+          provider: google
+  - expressions:
+      - "req.url.path != '/api/index.php' || req.url.raw_path != '/api/index.php'"
+      - "actions.ngrok.oauth.identity.email != 'edgarsenati@gmail.com'"
+    actions:
+      - type: deny
+        config:
+          status_code: 403

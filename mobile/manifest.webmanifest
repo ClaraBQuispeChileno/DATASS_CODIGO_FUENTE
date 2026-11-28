@@ -1,0 +1,17 @@
+{
+  "name": "SGMCR Campo",
+  "short_name": "SGMCR",
+  "description": "Registro movil offline de fichas de cloracion",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#eef5f7",
+  "theme_color": "#007d8a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
