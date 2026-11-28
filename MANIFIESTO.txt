@@ -1,0 +1,2 @@
+Archivos incluidos: 130
+Incluye fuente web, PWA, API, Flutter, documentación técnica y dump SQL.

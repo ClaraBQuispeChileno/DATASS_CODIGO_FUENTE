@@ -1,0 +1,36 @@
+services:
+  web:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATASS_ENV: production
+      DATASS_DB_HOST: db
+      DATASS_DB_NAME: ${DATASS_DB_NAME:-sgmcr}
+      DATASS_DB_USER: ${DATASS_DB_USER:-datass}
+      DATASS_DB_PASSWORD: ${DATASS_DB_PASSWORD:?Define DATASS_DB_PASSWORD}
+    ports:
+      - "127.0.0.1:${DATASS_WEB_PORT:-8080}:80"
+    volumes:
+      - evidence:/var/www/html/uploads/fichas
+    restart: unless-stopped
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${DATASS_DB_NAME:-sgmcr}
+      MYSQL_USER: ${DATASS_DB_USER:-datass}
+      MYSQL_PASSWORD: ${DATASS_DB_PASSWORD:?Define DATASS_DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Define MYSQL_ROOT_PASSWORD}
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql --protocol=TCP -h 127.0.0.1 -u \"$$MYSQL_USER\" \"$$MYSQL_DATABASE\" -e 'SELECT 1'"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    restart: unless-stopped
+volumes:
+  database:
+  evidence:
